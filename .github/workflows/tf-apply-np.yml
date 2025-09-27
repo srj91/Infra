@@ -24,7 +24,7 @@ jobs:
         with:
           terraform_version: 1.8.5
 
-      - name: Terraform Init
+      - name: Terraform Init  #init Stage
         working-directory: Infra/stacks/np
         run: |
           terraform init -input=false \
