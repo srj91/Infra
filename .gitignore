@@ -1,0 +1,13 @@
+# Terraform junk that should never be committed
+**/.terraform/**
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+crash.log
+
+# Provider binaries and zips
+**/terraform-provider-*.exe
+**/terraform-provider-*.zip
+
+# Keep the lockfile (important for reproducible builds)
+!**/.terraform.lock.hcl
