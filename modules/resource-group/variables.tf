@@ -8,8 +8,18 @@ variable "rg_location" {
   type        = string
 }
 
+variable "environment" {
+  description = "Environment tag value."
+  type        = string
+}
+
+variable "tenant" {
+  description = "Tenant tag value."
+  type        = string
+}
+
 variable "global_tags" {
-  description = "A map of tags to assign to the resource group."
+  description = "Common tags applied to all resources."
   type        = map(string)
   default     = {}
 }

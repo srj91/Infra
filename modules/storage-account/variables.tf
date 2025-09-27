@@ -1,31 +1,41 @@
+variable "strg_name"        { type = string }
+variable "strg_rg_name"     { type = string }
+variable "strg_location"    { type = string }
 
-variable "strg_name" {
-  description = "The name of the storage account."
+variable "tenant"           { type = string }
+variable "environment"      { type = string }
+
+variable "container_access_type" {
+  description = "private | blob | container"
   type        = string
+  default     = "private"
 }
 
-variable "strg_rg_name" {
-  description = "The name of the resource group for the storage account."
-  type        = string
+# v3 rename of account-level public toggle
+variable "allow_nested_items_to_be_public" {
+  description = "If false, containers/blobs cannot be made public."
+  type        = bool
+  default     = false
 }
 
-variable "strg_location" {
-  description = "The location for the storage account."
-  type        = string
+variable "blob_versioning_enabled"         { 
+  type = bool   
+  default = true 
 }
-
-variable "tenant" {
-  description = "The tenant identifier for the storage account."
-  type        = string
+variable "change_feed_enabled"             { 
+  type = bool   
+  default = true 
 }
-
-variable "environment" {
-  description = "The environment identifier for the storage account."
-  type        = string
+variable "blob_delete_retention_days"      { 
+  type = number 
+  default = 7    
+}
+variable "container_delete_retention_days" { 
+  type = number 
+  default = 7    
 }
 
 variable "global_tags" {
-  description = "A map of tags to assign to the storage account."
-  type        = map(string)
-  default     = {}
+  type    = map(string)
+  default = {}
 }
